@@ -32,24 +32,34 @@ def render_key4(screen, art):
 
 def pin():
     return {
-        "normal": pygame.transform.scale2x(pygame.image.load(resource_path("data2/pin.png")).convert_alpha()),
-        "breaking": pygame.transform.scale2x(pygame.image.load(resource_path("data2/pin2.png")).convert_alpha()),
-        "broken": pygame.transform.scale2x(pygame.image.load(resource_path("data2/pin3.png")).convert_alpha())
+        "pin_normal": pygame.transform.scale(pygame.image.load(resource_path("data2/pin.png")).convert_alpha(), (100, 100)),
+        "pin_breaking": pygame.transform.scale(pygame.image.load(resource_path("data2/pin2.png")).convert_alpha(), (100, 100)),
+        "pin_broken": pygame.transform.scale(pygame.image.load(resource_path("data2/pin3.png")).convert_alpha(), (100, 100))
     }
 
 def screwdriver():
     return {
-        "normal": pygame.transform.scale2x(pygame.image.load(resource_path("data2/screwdriver.png")).convert_alpha()),
-        "broken": pygame.transform.scale2x(pygame.image.load(resource_path("data2/screwdriver2.png")).convert_alpha())
+        "screwdriver_normal": pygame.transform.scale(pygame.image.load(resource_path("data2/screwdriver.png")).convert_alpha(), (100, 100)),
+        "screwdriver_broken": pygame.transform.scale(pygame.image.load(resource_path("data2/screwdriver2.png")).convert_alpha(), (100, 100))
     }
 
 def coin():
     return {
-        "coin": pygame.transform.scale2x(pygame.image.load(resource_path("data2/coin.png")).convert_alpha())
+        "coin": pygame.transform.scale(pygame.image.load(resource_path("data2/coin.png")).convert_alpha(), (100, 100))
     }
 
 def filer():
     return {
-        "normal": pygame.transform.scale2x(pygame.image.load(resource_path("data2/filer.png")).convert_alpha()),
-        "broken": pygame.transform.scale2x(pygame.image.load(resource_path("data2/filer2.png")).convert_alpha())
+        "filer_normal": pygame.transform.scale(pygame.image.load(resource_path("data2/filer.png")).convert_alpha(), (100, 100)),
+        "filer_broken": pygame.transform.scale(pygame.image.load(resource_path("data2/filer2.png")).convert_alpha(), (100, 100))
+    }
+
+# [qte assets]
+def qte_bar():
+    return {
+        "qte_bar": pygame.image.load(resource_path("data2/qte_bar.png")).convert_alpha()
+    }
+def qte_button():
+    return {
+        "qte_button": pygame.image.load(resource_path("data2/qte_bar_button.png")).convert_alpha()
     }
