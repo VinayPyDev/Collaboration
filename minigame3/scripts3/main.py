@@ -2,7 +2,12 @@ import pygame
 import sys
 import os
 
+from minigame3.scripts3.art import EntityFrames, AnimationClass
+
 pygame.init()
+
+art = {}
+art.update(EntityFrames())
 
 def resource_path(relative_path):
     try:
@@ -15,7 +20,7 @@ def get_font_BOLD(size):
     return pygame.font.Font(resource_path("font/PixeloidSans-Bold.ttf"), size)
 
 def game3(screen):       
-    global get_font_BOLD
+    global get_font_BOLD, art
 
     WIDTH, HEIGHT = screen.get_size()
     clock = pygame.time.Clock()
@@ -39,6 +44,7 @@ def game3(screen):
     player_rect = pygame.Rect(player_x, player_y, 100, 100)
     player_speed = 0
 
+    entity_anim = AnimationClass(EntityFrames(), frame_dur=1.0)
     entity_rect = pygame.Rect(640, 4000, 100, 100)
     entity_speed = 340
     if_entity_near = False
@@ -51,6 +57,7 @@ def game3(screen):
     while True:
         screen.fill((0, 0, 0))
         dt = clock.tick(60) / 1000
+        entity_anim.update(dt)
 
         entity_rect.y -= entity_speed * dt
 
@@ -97,7 +104,9 @@ def game3(screen):
             player_rect.y = 3073
 
         screen.blit(player_sprite, (player_rect.x, player_rect.y - camera_y))
-        pygame.draw.rect(screen, "black", (entity_rect.x, entity_rect.y - camera_y, entity_rect.width, entity_rect.height))
+        # pygame.draw.rect(screen, "black", (entity_rect.x, entity_rect.y - camera_y, entity_rect.width, entity_rect.height))
+
+        screen.blit(entity_anim.GetCurrentFrame(), (entity_rect.x, entity_rect.y - camera_y))
         
         if player_rect.y <= 55 and if_entity_near:
             player_speed = 0

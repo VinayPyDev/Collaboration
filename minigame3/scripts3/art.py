@@ -25,3 +25,27 @@ def render_key3(screen, art):
 def render_key4(screen, art):
     screen.blit(art["key4"], (170, 65))
 
+def EntityFrames():
+    return {
+        "Entity1": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_1.png")).convert_alpha(), (200, 200)),
+        "Entity2": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_2.png")).convert_alpha(), (200, 200)),
+        "Entity3": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_3.png")).convert_alpha(), (200, 200))
+    }
+
+class AnimationClass():
+    def __init__(self, image_dict, frame_dur=1.0):
+        self.frames = list(image_dict.values())
+        self.frame_dur = frame_dur
+        self.frame_idx = 0
+        self.elapsed = 0.0
+
+    def update(self, dt):
+        if not self.frames:
+            return
+        self.elapsed += dt
+        if self.elapsed >= self.frame_dur:
+            self.elapsed -= self.frame_dur
+            self.frame_idx = (self.frame_idx + 1) % len(self.frames)
+        
+    def GetCurrentFrame(self):
+        return self.frames[self.frame_idx]
