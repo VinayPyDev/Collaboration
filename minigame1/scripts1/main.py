@@ -10,11 +10,20 @@ from minigame1.scripts1.art import RenderKeyA, RenderKeyS, RenderKeyD, RenderKey
 from minigame1.scripts1.art import LoadKeyA, LoadKeyD, LoadKeyS, LoadKeyW
 from minigame1.scripts1.art import KeyAnimation, KeyA, KeyD, KeyS, KeyW
 
-from minigame1.scripts1.art2 import player_down_data, player_left_data, player_right_data, player_up_data
-from minigame1.scripts1.art2 import dog_idle_data
+# [old method]
+# from minigame1.scripts1.art2 import player_down_data, player_left_data, player_right_data, player_up_data
+# from minigame1.scripts1.art2 import dog_idle_data
+
+# [new method]
+from minigame1.scripts1.art2 import PlayerUp, PlayerDown, PlayerLeft, PlayerRight, DogIdle, AnimationClass
 
 art = {}
 art.update(load_keys())
+
+art.update(PlayerUp())
+art.update(PlayerDown())
+art.update(PlayerLeft())
+art.update(PlayerRight())
 
 def resource_path(relative_path):
     try:
@@ -110,9 +119,9 @@ for layer in map_data["layers"]:
                 )
             )
 
-bottle_img = pygame.transform.scale(pygame.image.load(resource_path("data2/bottle.png")).convert_alpha(), (150, 150))
-foodbag_img = pygame.transform.scale(pygame.image.load(resource_path("data2/foodbag.png")).convert_alpha(), (150, 150))
-bowl_img = pygame.transform.scale(pygame.image.load(resource_path("data2/bowl.png")).convert_alpha(), (150, 150))
+bottle_img = pygame.transform.scale(pygame.image.load(resource_path("data2/bottle.png")).convert_alpha(), (90, 90))
+foodbag_img = pygame.transform.scale(pygame.image.load(resource_path("data2/foodbag.png")).convert_alpha(), (90, 90))
+bowl_img = pygame.transform.scale(pygame.image.load(resource_path("data2/bowl.png")).convert_alpha(), (100, 100))
 
 frm1 = 0
 frm2 = 0  
@@ -139,9 +148,13 @@ def game1():
     camera_x = 0
     camera_y = 0
 
+    rect = pygame.Rect(0, 0, 64, 64)
+    rect.center = (640, 360)
     # rect = pygame.Rect(640, 360, 32, 32)
-    rect = player_down_data.animation_list[0].get_rect(center=(640, 360))
-    rect.size = (96, 96)
+    rect_down = AnimationClass(PlayerDown(), frame_dur=0.15)
+    rect_up = AnimationClass(PlayerUp(), frame_dur=0.15)
+    rect_left = AnimationClass(PlayerLeft(), frame_dur=0.15)
+    rect_right = AnimationClass(PlayerRight(), frame_dur=0.15)
     speed = 500
 
     food_scored = 0
@@ -160,7 +173,8 @@ def game1():
         KeyAnimation(RenderKeyW(), LoadKeyW, (1075, -35), pygame.K_w),
     ]
 
-    dog_rect = pygame.Rect(800, 300, 100, 100)
+    dog_rect = pygame.Rect(800, 300, 64, 64)
+    dog_idle_rect = AnimationClass(DogIdle(), frame_dur=0.15)
     water_needs = 2
     food_needs = 3
 
@@ -171,7 +185,7 @@ def game1():
     not_picked5 = True
 
     while True:
-        dt = clock.tick(60) / 1000
+        dt = clock.tick(80) / 1000
         screen.fill("#0c1120")
 
         if not_picked1:
@@ -186,7 +200,7 @@ def game1():
             screen.blit(foodbag_img, (rect6.x - camera_x, rect6.y - camera_y))
 
         # pygame.draw.rect(screen, "green", (dog_rect.x - camera_x, dog_rect.y - camera_y, dog_rect.width, dog_rect.height))
-        screen.blit(bowl_img, (775 - camera_x, 550 - camera_y))
+        screen.blit(bowl_img, (800 - camera_x, 550 - camera_y))
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -228,12 +242,31 @@ def game1():
         if key_pressed_w:
             dy -= speed * dt
 
+        moving = False
+        if key_pressed_a:
+            active_anim = rect_left
+            moving = True
+        elif key_pressed_d:
+            active_anim = rect_right
+            moving = True
+        elif key_pressed_w:
+            active_anim = rect_up
+            moving = True
+        elif key_pressed_s:
+            active_anim = rect_down
+            moving = True
+        else:
+            active_anim = rect_down
+            rect_down.frame_idx = 0
+            rect_down.elapsed = 0.0
+
+        if moving:
+            active_anim.update(dt)
+
+        dog_idle_rect.update(dt)
+
         current_time = pygame.time.get_ticks()
         pressed_keys = pygame.key.get_pressed()
-
-        if current_time - last_upd >= animation_cooldwn2:
-            frm_d = (frm_d + 1) % dog_idle_data.total_frames
-            last_upd = current_time
         
         if not_picked1 and rect.colliderect(rect2):
             not_picked1 = False
@@ -297,29 +330,28 @@ def game1():
             key_anim.update(current_time, pressed_keys)
             key_anim.draw(screen)
         
-        if key_pressed_a:
-            active_player_data = player_left_data
-            frm3 = (frm3 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm3
-            current_frame_idx = frm3
-        elif key_pressed_d:
-            active_player_data = player_right_data
-            frm2 = (frm2 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm2
-            current_frame_idx = frm2
-        elif key_pressed_w:
-            active_player_data = player_up_data
-            frm4 = (frm4 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm4
-            current_frame_idx = frm4
-        elif key_pressed_s:
-            active_player_data = player_down_data
-            frm1 = (frm1 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm1
-            current_frame_idx = frm1
-        else:
-            active_player_data = player_down_data
-            current_frame_idx = 0
+        # if key_pressed_a:
+        #     active_player_data = player_left_data
+        #     frm3 = (frm3 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm3
+        #     current_frame_idx = frm3
+        # elif key_pressed_d:
+        #     active_player_data = player_right_data
+        #     frm2 = (frm2 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm2
+        #     current_frame_idx = frm2
+        # elif key_pressed_w:
+        #     active_player_data = player_up_data
+        #     frm4 = (frm4 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm4
+        #     current_frame_idx = frm4
+        # elif key_pressed_s:
+        #     active_player_data = player_down_data
+        #     frm1 = (frm1 + 1) % active_player_data.total_frames if current_time - last_upd >= animation_cooldwn else frm1
+        #     current_frame_idx = frm1
+        # else:
+        #     active_player_data = player_down_data
+        #     current_frame_idx = 0
 
-        active_player_data.draw(screen, current_frame_idx, rect.x, rect.y, camera_x, camera_y)
-        dog_idle_data.draw(screen, frm_d, dog_rect.x, dog_rect.y, camera_x, camera_y)
-
+        active_anim.draw(screen, rect.x, rect.y, camera_x, camera_y)
+        dog_idle_rect.draw(screen, dog_rect.x, dog_rect.y, camera_x, camera_y)
         # player_down_data.draw(screen, frm1, rect.x, rect.y, camera_x, camera_y)
     
         if food_needs == 0 and water_needs == 0:

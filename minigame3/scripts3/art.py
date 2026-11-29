@@ -27,9 +27,9 @@ def render_key4(screen, art):
 
 def EntityFrames():
     return {
-        "Entity1": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_1.png")).convert_alpha(), (200, 200)),
-        "Entity2": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_2.png")).convert_alpha(), (200, 200)),
-        "Entity3": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_3.png")).convert_alpha(), (200, 200))
+        "Entity1": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_1(1).png")).convert_alpha(), (100, 100)),
+        "Entity2": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_2(1).png")).convert_alpha(), (100, 100)),
+        "Entity3": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_3(1).png")).convert_alpha(), (100, 100))
     }
 
 class AnimationClass():

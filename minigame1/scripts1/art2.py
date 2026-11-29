@@ -9,65 +9,65 @@ def resource_path(relative_path):
         base_path = os.path.dirname(os.path.dirname(__file__))
     return os.path.join(base_path, relative_path)
 
-class M1Animations:
-    def __init__(self, path, frames, width, height, scale, x_off, y_off, color):
-        self.sheet = pygame.image.load(resource_path(path)).convert_alpha()
-        self.total_frames = frames
-        self.width = width
-        self.height = height
-        self.scale = scale
-        self.x_off = x_off
-        self.y_off = y_off
-        self.color = color
+def PlayerUp():
+    return {
+        "Up1": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_up_1.png")).convert_alpha(), (100, 100)),
+        "Up2": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_up_2.png")).convert_alpha(), (100, 100)),
+        "Up3": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_up_3.png")).convert_alpha(), (100, 100))
+    }
 
-        self.animation_list = []
+def PlayerDown():
+    return {
+        "Down1": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_down_1.png")).convert_alpha(), (100, 100)),
+        "Down2": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_down_2.png")).convert_alpha(), (100, 100)),
+        "Down3": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_down_3.png")).convert_alpha(), (100, 100))
+    }
 
-        for i in range(frames):
-            self.animation_list.append(self.get_frame(i))
-    def get_frame(self, frame_index):
-        image = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
-        image.blit(
-            self.sheet,
-            (0, 0),
-            (frame_index * self.width, 0, self.width, self.height)
-        )
-        image = pygame.transform.scale(
-            image,
-            (int(self.width * self.scale), int(self.height * self.scale))
-        )
-        image.set_colorkey(self.color)
-        return image
-    def draw(self, surface, frame_index, x, y, camera_x, camera_y):
-        frame = self.animation_list[frame_index]
+def PlayerLeft():
+    return {
+        "Left1": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_left_1.png")).convert_alpha(), (100, 100)),
+        "Left2": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_left_2.png")).convert_alpha(), (100, 100)),
+        "Left3": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_left_3.png")).convert_alpha(), (100, 100))
+    }
+
+def PlayerRight():
+    return {
+        "Right1": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_right_1.png")).convert_alpha(), (100, 100)),
+        "Right2": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_right_2.png")).convert_alpha(), (100, 100)),
+        "Right3": pygame.transform.scale(pygame.image.load(resource_path("data2/player/player_right_3.png")).convert_alpha(), (100, 100))
+    }
+
+def DogIdle():
+    return {
+        "DogIdle1": pygame.transform.scale(pygame.image.load(resource_path("data2/dog/dog_idle_1.png")).convert_alpha(), (85, 85)),
+        "DogIdle2": pygame.transform.scale(pygame.image.load(resource_path("data2/dog/dog_idle_2.png")).convert_alpha(), (85, 85))
+    }
+
+class AnimationClass():
+    def __init__(self, image_dict, frame_dur=1.0):
+        self.frames = list(image_dict.values())
+        self.frame_dur = frame_dur
+        self.frame_idx = 0
+        self.elapsed = 0.0
+
+    def update(self, dt):
+        if not self.frames:
+            return
+        self.elapsed += dt
+        if self.elapsed >= self.frame_dur:
+            self.elapsed -= self.frame_dur
+            self.frame_idx = (self.frame_idx + 1) % len(self.frames)
+        
+    def GetCurrentFrame(self):
+        return self.frames[self.frame_idx]
+
+    def draw(self, surface, x, y, camera_x, camera_y, center_offset=(50, 100)):
+        if not self.frames:
+            return
+        frame = self.GetCurrentFrame()
         sprite_rect = frame.get_rect()
-        sprite_rect.center = (x + 50 - camera_x, y + 100 - camera_y)
+        sprite_rect.center = (
+            x + center_offset[0] - camera_x,
+            y + center_offset[1] - camera_y,
+        )
         surface.blit(frame, sprite_rect)
-
-class M1DogAnimations:
-    def __init__(self, path, frames, width, height, scale, x_off, y_off, color):
-        self.sheet = pygame.image.load(resource_path(path)).convert_alpha()
-        self.total_frames = frames
-        self.width = width
-        self.height = height
-        self.scale = scale
-        self.x_off = x_off
-        self.y_off = y_off
-        self.color = color
-    def get_frame(self, frame_index):
-        image = pygame.Surface((self.width, self.height), pygame.SRCALPHA).convert_alpha() 
-        image.blit(self.sheet, (0, 0), (frame_index * self.width, 0, self.width, self.height))
-        image = pygame.transform.scale(image, (int(self.width * self.scale), int(self.height * self.scale)))
-        image.set_colorkey(self.color)
-        return image
-    def draw(self, surface, frame_index, x, y, camera_x, camera_y):
-        frame = self.get_frame(frame_index)
-        draw_x = x - camera_x - (frame.get_width() - 100) // 2
-        draw_y = y - camera_y - (frame.get_height() - 100)
-        surface.blit(frame, (draw_x, draw_y))
-
-player_down_data = M1Animations(r"data2\player_down.png", 3, 44.5, 64, 3.0, 50, 100, (255, 255, 255))
-player_right_data = M1Animations(r"data2\player_right.png", 3, 44.5, 64, 3.0, 50, 100, (255, 255, 255))
-player_left_data = M1Animations(r"data2\player_left.png", 3, 44.5, 64, 3.0, 50, 100, (255, 255, 255))
-player_up_data = M1Animations(r"data2\player_up.png", 3, 44.5, 64, 3.0, 50, 100, (255, 255, 255))
-
-dog_idle_data = M1DogAnimations(r"data2\dog_idle.png", 2, 48, 100, 3.0, 100, 100, (255, 255, 255))
