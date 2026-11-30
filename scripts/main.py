@@ -240,6 +240,8 @@ text_displayed = False
 
 surface1 = pygame.Surface((6396, 220), pygame.SRCALPHA).convert_alpha()
 surface1_rect = pygame.Rect(0, 612, 6396, 220)
+surface1_alpha = 255
+surface1.set_alpha()
 
 main_menu()
 running = True
@@ -440,125 +442,126 @@ while running:
     for row in game_map:
         x = 0
         for tile in row:
+            match tile:
             # SUNRISE TILES
-            if tile == "1":
-                screen.blit(sunrise_tiles["sun_1"], (x * 48 - camera_x, y * 48))
-                tile_rects.append(pygame.Rect(x * 48, y * 48, 48, 48))
-            elif tile == "2":
-                screen.blit(sunrise_tiles["sun_2"], (x * 50 - camera_x, y * 23))
-                tile_rects.append(pygame.Rect(x * 50, y * 23, 50, 23))
-            elif tile == "3":
-                screen.blit(sunrise_tiles["sun_3"], (x * 18 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
-            elif tile == "4":
-                screen.blit(sunrise_tiles["sun_4"], (x * 18 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
-            elif tile == "5":
-                screen.blit(sunrise_tiles["sun_5"], (x * 18 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
-            elif tile == "6":
-                screen.blit(sunrise_tiles["sun_6"], (x * 18 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
-            elif tile == "7":
-                screen.blit(sunrise_tiles["sun_7"], (x * 17 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
-            elif tile == "8":
-                screen.blit(sunrise_tiles["sun_8"], (x * 17 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
-            elif tile == "9":
-                screen.blit(sunrise_tiles["sun_9"], (x * 17 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
-            elif tile == "a":
-                screen.blit(sunrise_tiles["sun_10"], (x * 17 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
-            elif tile == "b":
-                screen.blit(sunrise_tiles["sun_11"], (x * 65 - camera_x, y * 64))
-                tile_rects.append(pygame.Rect(x * 65, y * 64, 65, 64))    
-            elif tile == "c":
-                screen.blit(sunrise_tiles["sun_12"], (x * 49 - camera_x, y * 47))
-                tile_rects.append(pygame.Rect(x * 49, y * 47, 49, 47)) 
+                case "1":
+                    screen.blit(sunrise_tiles["sun_1"], (x * 48 - camera_x, y * 48))
+                    tile_rects.append(pygame.Rect(x * 48, y * 48, 48, 48))
+                case "2":
+                    screen.blit(sunrise_tiles["sun_2"], (x * 50 - camera_x, y * 23))
+                    tile_rects.append(pygame.Rect(x * 50, y * 23, 50, 23))
+                case "3":
+                    screen.blit(sunrise_tiles["sun_3"], (x * 18 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
+                case "4":
+                    screen.blit(sunrise_tiles["sun_4"], (x * 18 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
+                case "5":
+                    screen.blit(sunrise_tiles["sun_5"], (x * 18 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
+                case "6":
+                    screen.blit(sunrise_tiles["sun_6"], (x * 18 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 18, y * 18, 18, 18))
+                case "7":
+                    screen.blit(sunrise_tiles["sun_7"], (x * 17 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
+                case "8":
+                    screen.blit(sunrise_tiles["sun_8"], (x * 17 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
+                case "9":
+                    screen.blit(sunrise_tiles["sun_9"], (x * 17 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
+                case "a":
+                    screen.blit(sunrise_tiles["sun_10"], (x * 17 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 17, y * 18, 17, 18))
+                case "b":
+                    screen.blit(sunrise_tiles["sun_11"], (x * 65 - camera_x, y * 64))
+                    tile_rects.append(pygame.Rect(x * 65, y * 64, 65, 64))    
+                case "c":
+                    screen.blit(sunrise_tiles["sun_12"], (x * 49 - camera_x, y * 47))
+                    tile_rects.append(pygame.Rect(x * 49, y * 47, 49, 47)) 
 
-            # DUNGEON TILES
-            elif tile == "d":
-                screen.blit(dungeon_tiles["dungeon_1"], (x * 49 - camera_x, y * 49))
-                tile_rects.append(pygame.Rect(x * 49, y * 49, 49, 49))
-            elif tile == "e":
-                screen.blit(dungeon_tiles["dungeon_2"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "f":
-                screen.blit(dungeon_tiles["dungeon_3"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "g":
-                screen.blit(dungeon_tiles["dungeon_4"], (x * 20 - camera_x, y * 18))
-                tile_rects.append(pygame.Rect(x * 20, y * 18, 20, 18))
-            elif tile == "h":
-                screen.blit(dungeon_tiles["dungeon_5"], (x * 32 - camera_x, y * 32))
-                tile_rects.append(pygame.Rect(x * 32, y * 32, 32, 32))
-            elif tile == "i":
-                screen.blit(dungeon_tiles["dungeon_6"], (x * 15 - camera_x, y * 47))
-                tile_rects.append(pygame.Rect(x * 15, y * 47, 15, 47))
-            elif tile == "j":
-                screen.blit(dungeon_tiles["dungeon_7"], (x * 48 - camera_x, y * 46))
-                tile_rects.append(pygame.Rect(x * 48, y * 46, 48, 46))
-            elif tile == "k":
-                screen.blit(dungeon_tiles["dungeon_8"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "l":
-                screen.blit(dungeon_tiles["dungeon_9"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "m":
-                screen.blit(dungeon_tiles["dungeon_10"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "n":
-                screen.blit(dungeon_tiles["dungeon_11"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
-            elif tile == "o":
-                screen.blit(dungeon_tiles["dungeon_12"], (x * 63 - camera_x, y * 65))
-                tile_rects.append(pygame.Rect(x * 63, y * 65, 63, 65))          
-            
-            # VOID TILES
-            elif tile == "p":
-                screen.blit(void_tiles["void_1"], (x * 48 - camera_x, y * 42))
-                tile_rects.append(pygame.Rect(x * 48, y * 42, 48, 42))
-            elif tile == "q":
-                screen.blit(void_tiles["void_2"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "r":
-                screen.blit(void_tiles["void_3"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "s":
-                screen.blit(void_tiles["void_4"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "t":
-                screen.blit(void_tiles["void_5"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "u":
-                screen.blit(void_tiles["void_6"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "v":
-                screen.blit(void_tiles["void_7"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "w":
-                screen.blit(void_tiles["void_8"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "x":
-                screen.blit(void_tiles["void_9"], (x * 65 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 65, y * 16, 65, 16))
-            elif tile == "y":
-                screen.blit(void_tiles["void_10"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "z":
-                screen.blit(void_tiles["void_11"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
-            elif tile == ";":
-                screen.blit(void_tiles["void_12"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
-            elif tile == "-":
-                screen.blit(void_tiles["void_13"], (x * 16 - camera_x, y * 16))
-                tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
-            elif tile == "+":
-                screen.blit(void_tiles["void_14"], (x * 66 - camera_x, y * 65))
-                tile_rects.append(pygame.Rect(x * 66, y * 65, 66, 65))
+                # DUNGEON TILES
+                case "d":
+                    screen.blit(dungeon_tiles["dungeon_1"], (x * 49 - camera_x, y * 49))
+                    tile_rects.append(pygame.Rect(x * 49, y * 49, 49, 49))
+                case "e":
+                    screen.blit(dungeon_tiles["dungeon_2"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "f":
+                    screen.blit(dungeon_tiles["dungeon_3"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "g":
+                    screen.blit(dungeon_tiles["dungeon_4"], (x * 20 - camera_x, y * 18))
+                    tile_rects.append(pygame.Rect(x * 20, y * 18, 20, 18))
+                case "h":
+                    screen.blit(dungeon_tiles["dungeon_5"], (x * 32 - camera_x, y * 32))
+                    tile_rects.append(pygame.Rect(x * 32, y * 32, 32, 32))
+                case "i":
+                    screen.blit(dungeon_tiles["dungeon_6"], (x * 15 - camera_x, y * 47))
+                    tile_rects.append(pygame.Rect(x * 15, y * 47, 15, 47))
+                case "j":
+                    screen.blit(dungeon_tiles["dungeon_7"], (x * 48 - camera_x, y * 46))
+                    tile_rects.append(pygame.Rect(x * 48, y * 46, 48, 46))
+                case "k":
+                    screen.blit(dungeon_tiles["dungeon_8"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "l":
+                    screen.blit(dungeon_tiles["dungeon_9"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "m":
+                    screen.blit(dungeon_tiles["dungeon_10"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "n":
+                    screen.blit(dungeon_tiles["dungeon_11"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
+                case "o":
+                    screen.blit(dungeon_tiles["dungeon_12"], (x * 63 - camera_x, y * 65))
+                    tile_rects.append(pygame.Rect(x * 63, y * 65, 63, 65))          
+                
+                # VOID TILES
+                case "p":
+                    screen.blit(void_tiles["void_1"], (x * 48 - camera_x, y * 42))
+                    tile_rects.append(pygame.Rect(x * 48, y * 42, 48, 42))
+                case "q":
+                    screen.blit(void_tiles["void_2"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "r":
+                    screen.blit(void_tiles["void_3"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "s":
+                    screen.blit(void_tiles["void_4"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "t":
+                    screen.blit(void_tiles["void_5"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "u":
+                    screen.blit(void_tiles["void_6"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "v":
+                    screen.blit(void_tiles["void_7"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "w":
+                    screen.blit(void_tiles["void_8"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "x":
+                    screen.blit(void_tiles["void_9"], (x * 65 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 65, y * 16, 65, 16))
+                case "y":
+                    screen.blit(void_tiles["void_10"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "z":
+                    screen.blit(void_tiles["void_11"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
+                case ";":
+                    screen.blit(void_tiles["void_12"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))
+                case "-":
+                    screen.blit(void_tiles["void_13"], (x * 16 - camera_x, y * 16))
+                    tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
+                case "+":
+                    screen.blit(void_tiles["void_14"], (x * 66 - camera_x, y * 65))
+                    tile_rects.append(pygame.Rect(x * 66, y * 65, 66, 65))
             x += 1
         y += 1
 
@@ -626,12 +629,14 @@ while running:
 
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
+        surface1_alpha -= dt * 5
         fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
         screen.blit(fade_txt_1, (10, 260))
         if transition_text_surface_2 is not None:
             fade_txt_2 = FadeTextSurf(transition_text_surface_2, txt_alpha)
             screen.blit(fade_txt_2, (100, 360))
     else:
+        surface1_alpha = 255
         transition_text_surface = None
         transition_text_surface_2 = None
 
