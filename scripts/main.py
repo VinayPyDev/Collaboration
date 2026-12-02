@@ -241,6 +241,7 @@ text_displayed = False
 surface1 = pygame.Surface((6396, 220), pygame.SRCALPHA).convert_alpha()
 surface1_rect = pygame.Rect(0, 612, 6396, 220)
 surface1_alpha = 255
+surface1_fade_started = False
 surface1.set_alpha()
 
 main_menu()
@@ -249,6 +250,9 @@ while running:
     
     mouse_pos = pygame.mouse.get_pos()
     screen.fill((10, 10, 10))
+
+    clamped_alpha = max(0, min(255, int(surface1_alpha)))
+    surface1.fill((122, 72, 65, clamped_alpha))
 
     current_page = 0
     for i, rect in enumerate(page_pick_rects):
@@ -604,6 +608,7 @@ while running:
         text_displayed = False
         fade.start(1500, reverse=False) 
         fade_out_started = True
+        surface1_fade_started = True
         current_bg = "dusk"
         sunset_fade_triggered = True
 
@@ -614,6 +619,7 @@ while running:
         text_displayed = False
         fade.start(1500, reverse=False)
         fade_out_started = True
+        surface1_fade_started = True
         current_bg = "dungeon"
         dusk_fade_triggered = True
     
@@ -624,19 +630,35 @@ while running:
         text_displayed = False
         fade.start(1500, reverse=False)
         fade_out_started = True
+        surface1_fade_started = True
         current_bg = "void"
         dungeon_fade_triggered = True
 
+    # if fade.active and transition_text_surface is not None:
+    #     txt_alpha = fade.val
+    #     surface1_alpha = max(0.0, surface1_alpha - dt * 180)
+    #     fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
+    #     screen.blit(fade_txt_1, (10, 260))
+    #     if transition_text_surface_2 is not None:
+    #         fade_txt_2 = FadeTextSurf(transition_text_surface_2, txt_alpha)
+    #         screen.blit(fade_txt_2, (100, 360))
+    # else:
+    #     surface1_alpha = 255
+    #     transition_text_surface = None
+    #     transition_text_surface_2 = None
+    if surface1_fade_started:
+        surface1_alpha = max(0, surface1_alpha - 5)
+        if surface1_alpha <= 0:
+            surface1_alpha = 0
+            surface1_fade_started = False
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
-        surface1_alpha = max(0.0, surface1_alpha - dt * 180)
         fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
         screen.blit(fade_txt_1, (10, 260))
         if transition_text_surface_2 is not None:
             fade_txt_2 = FadeTextSurf(transition_text_surface_2, txt_alpha)
             screen.blit(fade_txt_2, (100, 360))
-    else:
-        surface1_alpha = 255
+    elif not fade.active and text_timer <= 0:
         transition_text_surface = None
         transition_text_surface_2 = None
 
@@ -651,7 +673,7 @@ while running:
         text_timer -= int(dt * 1000)
 
     screen.blit(RenderKeyA()[0], (10, 30))
-    screen.blit(RenderKeyS()[0], (77, 30))
+    screen.blit(RenderKeyS()[0], (77, 30)) 
     screen.blit(RenderKeyD()[0], (140, 30))
     screen.blit(RenderKeyW()[0], (75, -35))
 
@@ -728,8 +750,8 @@ while running:
             minigame_2.has_no_options = False
     
     # surface1.fill("#7a4841")
-    clamped_alpha = int(surface1_alpha)
-    surface1.fill((122, 72, 65, clamped_alpha))  
+    clamped_alpha = max(0, min(255, int(surface1_alpha)))
+    surface1.fill((122, 72, 65, clamped_alpha))
     screen.blit(surface1, (surface1_rect.x - camera_x, surface1_rect.y))
 
     process = psutil.Process(os.getpid())
