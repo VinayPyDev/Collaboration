@@ -629,7 +629,7 @@ while running:
 
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
-        surface1_alpha -= dt * 5
+        surface1_alpha = max(0.0, surface1_alpha - dt * 180)
         fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
         screen.blit(fade_txt_1, (10, 260))
         if transition_text_surface_2 is not None:
@@ -727,7 +727,9 @@ while running:
             j2_trigger = False
             minigame_2.has_no_options = False
     
-    surface1.fill("#7a4841")
+    # surface1.fill("#7a4841")
+    clamped_alpha = int(surface1_alpha)
+    surface1.fill((122, 72, 65, clamped_alpha))  
     screen.blit(surface1, (surface1_rect.x - camera_x, surface1_rect.y))
 
     process = psutil.Process(os.getpid())
