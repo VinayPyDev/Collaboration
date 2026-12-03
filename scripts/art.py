@@ -23,12 +23,12 @@ class PlayerIdleRight():
         return image
 
 def RenderPlayerIdleRight():
-    Idle_right_spritesheet = pygame.image.load(resource_path("player_animations/idle/idle_right.png")).convert_alpha()
+    Idle_right_spritesheet = pygame.image.load(resource_path("player_animations/idle/player_idle_anim_right.png")).convert_alpha()
     Spritesheet = PlayerIdleRight(Idle_right_spritesheet)
-    frames = 20
-    width, height = 64, 86
+    frames = 8
+    width, height = 480, 360
     x_offset = 19
-    scale = 150 / 64
+    scale = 1.0
     colorkey = (10, 10, 10)
 
     animation_list = []
@@ -50,12 +50,12 @@ class PlayerIdleLeft():
         return image
 
 def RenderPlayerIdleLeft():
-    Idle_left_spritesheet = pygame.image.load(resource_path("player_animations/idle/idle_left.png")).convert_alpha()
+    Idle_left_spritesheet = pygame.image.load(resource_path("player_animations/idle/player_idle_anim_left.png")).convert_alpha()
     Spritesheet = PlayerIdleLeft(Idle_left_spritesheet)
-    frames = 20
-    width, height = 64, 86
+    frames = 8
+    width, height = 480, 360
     x_offset = 19
-    scale = 150 / 64
+    scale = 1.0
     colorkey = (10, 10, 10)
 
     animation_list = []

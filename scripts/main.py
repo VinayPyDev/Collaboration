@@ -242,15 +242,15 @@ surface1 = pygame.Surface((6396, 220), pygame.SRCALPHA).convert_alpha()
 surface1_rect = pygame.Rect(0, 612, 6396, 220)
 surface1_alpha = 255
 surface1_fade_started = False
-surface1.set_alpha()
 
 main_menu()
 running = True
 while running:
-    
+
     mouse_pos = pygame.mouse.get_pos()
     screen.fill((10, 10, 10))
 
+    surface1.set_alpha(surface1_alpha)
     clamped_alpha = max(0, min(255, int(surface1_alpha)))
     surface1.fill((122, 72, 65, clamped_alpha))
 
@@ -634,23 +634,16 @@ while running:
         current_bg = "void"
         dungeon_fade_triggered = True
 
-    # if fade.active and transition_text_surface is not None:
-    #     txt_alpha = fade.val
-    #     surface1_alpha = max(0.0, surface1_alpha - dt * 180)
-    #     fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
-    #     screen.blit(fade_txt_1, (10, 260))
-    #     if transition_text_surface_2 is not None:
-    #         fade_txt_2 = FadeTextSurf(transition_text_surface_2, txt_alpha)
-    #         screen.blit(fade_txt_2, (100, 360))
-    # else:
-    #     surface1_alpha = 255
-    #     transition_text_surface = None
-    #     transition_text_surface_2 = None
     if surface1_fade_started:
-        surface1_alpha = max(0, surface1_alpha - 5)
+        surface1_alpha = max(0, surface1_alpha - 10)
         if surface1_alpha <= 0:
             surface1_alpha = 0
             surface1_fade_started = False
+            if fade_out_started:
+                surface1_alpha = max(0, surface1_alpha + 10)
+                if surface1_alpha >= 255:
+                    surface1_alpha = 255
+
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
         fade_txt_1 = FadeTextSurf(transition_text_surface, txt_alpha)
