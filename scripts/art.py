@@ -27,8 +27,8 @@ def RenderPlayerIdleRight():
     Spritesheet = PlayerIdleRight(Idle_right_spritesheet)
     frames = 8
     width, height = 480, 360
-    x_offset = 19
-    scale = 1.0
+    x_offset = 0
+    scale = 0.5
     colorkey = (10, 10, 10)
 
     animation_list = []
@@ -55,7 +55,7 @@ def RenderPlayerIdleLeft():
     frames = 8
     width, height = 480, 360
     x_offset = 19
-    scale = 1.0
+    scale = 0.5
     colorkey = (10, 10, 10)
 
     animation_list = []
