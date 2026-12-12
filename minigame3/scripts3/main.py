@@ -1,6 +1,8 @@
 import pygame
 import sys
 import os
+import json
+import xml.etree.ElementTree as ET
 
 from minigame3.scripts3.art import EntityFrames, AnimationClass
 
@@ -19,8 +21,84 @@ def resource_path(relative_path):
 def get_font_BOLD(size):
     return pygame.font.Font(resource_path("font/PixeloidSans-Bold.ttf"), size)
 
-def game3(screen):       
+screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE | pygame.SCALED)
+tileset = pygame.image.load(resource_path("tileset/minigame_3_tilset.png")).convert_alpha()
+
+images = {}
+scale = 3
+tile_size = 32
+
+for gid in range(1, 8):
+    tile = tileset.subsurface(
+        ((gid - 1), 0, tile_size, tile_size)
+    ).copy()
+    images[gid] = pygame.transform.scale(tile, (tile_size, tile_size))
+
+with open("mingame_3_tileset.tsx",  "r") as f:
+    tsx = f.read()
+
+map_tiles = []
+hitboxes = []
+root = ET.fromstring(tsx)
+collisions = {}
+
+for tile in root.findall("tile"):
+    tile_id = int(tile.get("id"))
+    gid = tile_id + 1
+    objectgroup = tile.find("objectgroup")
+
+    if objectgroup is None:
+        continue
+
+    collisions[gid] = []
+    for obj in objectgroup.findall("object"):
+        rect = pygame.Rect(
+            float(obj.get("x", 0)),
+            float(obj.get("y", 0)),
+            float(obj.get("width", 0)),
+            float(obj.get("height", 0))
+        )
+        collisions[gid].append(rect)
+
+with open("Minigame3.tmj", "r") as f:
+    map_data = json.load(f)
+for layer in map_data["layers"]:
+    if layer["type"] != "tilelayer":
+        continue
+    width = layer["width"]
+
+    for idx, gid in enumerate(layer["data"]):
+        if gid == 0:
+            continue
+
+
+        col = idx % width
+        row = idx // width
+        x = col * 96
+        y = row * 96
+
+        map_tiles.append({
+            "gid": gid,
+            "x": x, 
+            "y": y
+        })
+
+        for collision in collisions.get(gid, []):
+
+            hitboxes.append(
+                pygame.Rect(
+                    x + (collision.x * scale),
+                    y + (collision.y * scale),
+                    collision.width * scale,
+                    collision.height * scale
+                )
+            )
+
+def game3():       
     global get_font_BOLD, art
+    global screen
+    global tsx, map_tiles, map_data, collisions, collision, hitboxes, root, images, tileset, gid
+    global objectgroup, tile, tile_id, idx, col, row, width
 
     WIDTH, HEIGHT = screen.get_size()
     clock = pygame.time.Clock()

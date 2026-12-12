@@ -60,6 +60,8 @@ for gid in range(1, 8):
 with open("minigame_tileset1.tsx", "r") as f:
     tsx = f.read()
 
+map_tiles = []
+hitboxes = []
 root = ET.fromstring(tsx)
 collisions = {}
 for tile in root.findall("tile"):
@@ -85,9 +87,6 @@ for tile in root.findall("tile"):
 
 with open("map2.tmj", "r") as f:
     map_data = json.load(f)
-
-map_tiles = []
-hitboxes = []
 for layer in map_data["layers"]:
     if layer["type"] != "tilelayer":
         continue
