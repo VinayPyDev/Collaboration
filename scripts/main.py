@@ -217,6 +217,10 @@ player_rect = current_player_img.get_rect(topleft=(player_x, player_y))
 move_right_frames = RenderPlayerMoveRight()
 move_left_frames = RenderPlayerMoveLeft()
 
+
+if current_player_img == idle_right_frames[0] or current_player_img == idle_left_frames[0]:
+    player_y = player_y + 24
+
 # world vars
 camera_x = 0
 
@@ -296,11 +300,13 @@ while running:
 
     if key_pressed_a:
         player_x -= player_speed * dt
+        player_y = 386
         move_left = True
         player_facing = "left"
 
     if key_pressed_d:
         player_x += player_speed * dt
+        player_y = 386
         move_right = True
         player_facing = "right"
 
@@ -311,6 +317,11 @@ while running:
 
     if key_pressed_w:
         pass
+
+    if move_right or move_left:
+        player_y = 386
+    else:
+        player_y = 386 + 24
 
     current_time = pygame.time.get_ticks()
     if current_time - last_updatej >= animation_cooldownj:
@@ -394,7 +405,7 @@ while running:
         move_right = False
 
     if player_x >= 14296 and not minigame3_started:
-        game3(screen)
+        game3()
         player_x = player_x + 10
         minigame3_started = True
         move_left = False
@@ -635,14 +646,15 @@ while running:
         dungeon_fade_triggered = True
 
     if surface1_fade_started:
-        surface1_alpha = max(0, surface1_alpha - 10)
+        surface1_alpha = max(0, surface1_alpha - 8)
         if surface1_alpha <= 0:
             surface1_alpha = 0
             surface1_fade_started = False
-            if fade_out_started:
-                surface1_alpha = max(0, surface1_alpha + 10)
-                if surface1_alpha >= 255:
-                    surface1_alpha = 255
+    elif surface1_fade_started != True:
+        if fade_out_started:
+            surface1_alpha = max(0, surface1_alpha + 8)
+            if surface1_alpha >= 255:
+                surface1_alpha = 255
 
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
