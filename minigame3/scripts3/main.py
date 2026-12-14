@@ -28,11 +28,11 @@ images = {}
 scale = 3
 tile_size = 32
 
-for gid in range(1, 8):
+for gid in range(1, 7):
     tile = tileset.subsurface(
-        ((gid - 1), 0, tile_size, tile_size)
+        ((gid - 1) * tile_size, 0, tile_size, tile_size)
     ).copy()
-    images[gid] = pygame.transform.scale(tile, (tile_size, tile_size))
+    images[gid] = pygame.transform.scale(tile, (tile_size * scale, tile_size * scale))
 
 with open("minigame3/tileset/minigame_3_tileset.tsx", "r") as f:
     tsx = f.read()
@@ -62,6 +62,7 @@ for tile in root.findall("tile"):
 
 with open("minigame3/tileset/Minigame3.tmj", "r") as f:
     map_data = json.load(f)
+
 for layer in map_data["layers"]:
     if layer["type"] != "tilelayer":
         continue
@@ -122,7 +123,7 @@ def game3():
     text = get_font_BOLD(80).render("RUN!!!", True, (255, 255, 255))
 
     while True:
-        screen.fill((0, 0, 0))
+        screen.fill("#050c36")
         dt = clock.tick(60) / 1000
         entity_anim.update(dt)
 
@@ -153,10 +154,12 @@ def game3():
 
         if player_rect.y >= 3073 and if_entity_near:
             player_rect.y = 3073
+
+        x_offset = 1056
         for tile in map_tiles:
             image = images[tile["gid"]]
             screen.blit(
-                image, (tile["x"], tile["y"] - camera_y)   
+                image, (tile["x"] - x_offset, tile["y"] - camera_y)   
             )
 
         screen.blit(player_sprite, (player_rect.x, player_rect.y - camera_y))

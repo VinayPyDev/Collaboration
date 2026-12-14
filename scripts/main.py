@@ -233,7 +233,7 @@ in_void = True
 pause_btn_rect = art["img"].get_rect(center=(1230 - camera_x, 50))
 paused = False
 
-player_speed = 1500
+player_speed = 500
 move_left = False
 move_right = False
 
@@ -322,6 +322,11 @@ while running:
         player_y = 386
     else:
         player_y = 386 + 24
+
+    if paused and surface1_fade_started == False:
+        surface1_alpha = 0
+    else:
+        surface1_alpha = 255 
 
     current_time = pygame.time.get_ticks()
     if current_time - last_updatej >= animation_cooldownj:
@@ -686,19 +691,6 @@ while running:
     for key_anim in keys_manager:
             key_anim.update(current_time, pressed_keys)
             key_anim.draw(screen)
-    
-    if page_opened == 1:
-        screen.blit(page_1, (0, 0))
-    if page_opened == 2:
-        screen.blit(page_2, (0, 0))
-    if page_opened == 3:
-        screen.blit(page_3, (0, 0))
-    if page_opened == 4:
-        screen.blit(page_4, (0, 0))
-    if page_opened == 5:
-        screen.blit(page_5, (0, 0))
-    if page_opened == 6:
-        screen.blit(page_6, (0, 0))
 
     if current_page != 0 and page_opened == 0:
         screen.blit(pick_txt, (player_x - camera_x, player_y - 100))
@@ -758,6 +750,19 @@ while running:
     clamped_alpha = max(0, min(255, int(surface1_alpha)))
     surface1.fill((122, 72, 65, clamped_alpha))
     screen.blit(surface1, (surface1_rect.x - camera_x, surface1_rect.y))
+    
+    if page_opened == 1:
+        screen.blit(page_1, (0, 0))
+    if page_opened == 2:
+        screen.blit(page_2, (0, 0))
+    if page_opened == 3:
+        screen.blit(page_3, (0, 0))
+    if page_opened == 4:
+        screen.blit(page_4, (0, 0))
+    if page_opened == 5:
+        screen.blit(page_5, (0, 0))
+    if page_opened == 6:
+        screen.blit(page_6, (0, 0))
 
     process = psutil.Process(os.getpid())
     print(f"RAM usage: {process.memory_info().rss / (1024 * 1024):.2f} MB")
