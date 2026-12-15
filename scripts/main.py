@@ -323,11 +323,6 @@ while running:
     else:
         player_y = 386 + 24
 
-    if paused and surface1_fade_started == False:
-        surface1_alpha = 0
-    else:
-        surface1_alpha = 255 
-
     current_time = pygame.time.get_ticks()
     if current_time - last_updatej >= animation_cooldownj:
         last_updatej = current_time
@@ -747,10 +742,11 @@ while running:
             minigame_2.has_no_options = False
     
     # surface1.fill("#7a4841")
-    clamped_alpha = max(0, min(255, int(surface1_alpha)))
-    surface1.fill((122, 72, 65, clamped_alpha))
-    screen.blit(surface1, (surface1_rect.x - camera_x, surface1_rect.y))
-    
+    if not paused:    
+        clamped_alpha = max(0, min(255, int(surface1_alpha)))
+        surface1.fill((122, 72, 65, clamped_alpha))
+        screen.blit(surface1, (surface1_rect.x - camera_x, surface1_rect.y))
+        
     if page_opened == 1:
         screen.blit(page_1, (0, 0))
     if page_opened == 2:
