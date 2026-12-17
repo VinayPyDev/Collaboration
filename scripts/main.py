@@ -298,17 +298,14 @@ while running:
     move_left = False
     move_right = False
 
-    if key_pressed_a:
-        player_x -= player_speed * dt
-        player_y = 386
-        move_left = True
-        player_facing = "left"
+    if not fade.active:
+        if key_pressed_a:
+            move_left = True
+            player_facing = "left"
 
-    if key_pressed_d:
-        player_x += player_speed * dt
-        player_y = 386
-        move_right = True
-        player_facing = "right"
+        if key_pressed_d:
+            move_right = True
+            player_facing = "right"
 
     # print(round(player_x))
 
@@ -355,9 +352,11 @@ while running:
     if move_left:
         player_x -= player_speed * dt
         player_facing = "left"
+        player_y = 386
     if move_right:
         player_x += player_speed * dt
         player_facing = "right"
+        player_y = 386
 
     frame_timer += dt * 1000
     if frame_timer >= frame_cooldown:
@@ -679,7 +678,7 @@ while running:
 
     screen.blit(RenderKeyA()[0], (10, 30))
     screen.blit(RenderKeyS()[0], (77, 30)) 
-    screen.blit(RenderKeyD()[0], (140, 30))
+    screen.blit(RenderKeyD()[0], (141, 30))
     screen.blit(RenderKeyW()[0], (75, -35))
 
     pressed_keys = pygame.key.get_pressed()
@@ -693,6 +692,7 @@ while running:
     if player_x >= 18100:
         screen.fill((0, 0, 0))
         Awareness_text()        
+        move_left, move_right = False, False
 
     if paused:
         left_click = pygame.mouse.get_pressed()[0]
@@ -727,7 +727,7 @@ while running:
             move_left = False
             move_right = False
             current_frame_surface = jumpscare_1_data.get_frame(frame_j)
-            screen.blit(current_frame_surface, (400, 0))
+            screen.blit(current_frame_surface, (360, 0))
             if frame_j == jumpscare_1_data.total_frames - 1:
                 j1_trigger = False
 
@@ -736,12 +736,11 @@ while running:
         move_left = False
         move_right = False
         current_frame_surface = jumpscare_2_data.get_frame(frame_j2)
-        screen.blit(current_frame_surface, (400, 0))
+        screen.blit(current_frame_surface, (360, 0))
         if frame_j2 == jumpscare_2_data.total_frames - 1:
             j2_trigger = False
             minigame_2.has_no_options = False
     
-    # surface1.fill("#7a4841")
     if not paused:    
         clamped_alpha = max(0, min(255, int(surface1_alpha)))
         surface1.fill((122, 72, 65, clamped_alpha))
