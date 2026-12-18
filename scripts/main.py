@@ -531,7 +531,16 @@ while running:
                     tile_rects.append(pygame.Rect(x * 16, y * 16, 16, 16))    
                 case "o":
                     screen.blit(dungeon_tiles["dungeon_12"], (x * 63 - camera_x, y * 65))
-                    tile_rects.append(pygame.Rect(x * 63, y * 65, 63, 65))          
+                    tile_rects.append(pygame.Rect(x * 63, y * 65, 63, 65))
+                case "~":
+                    screen.blit(dungeon_tiles["dungeon_1(2)"], (x*49 - camera_x, y * 49))          
+                    tile_rects.append(pygame.Rect(x * 49, y * 49, 49, 49))
+                case "!":
+                    screen.blit(dungeon_tiles["dungeon_1(3)"], (x*49 - camera_x, y * 49))          
+                    tile_rects.append(pygame.Rect(x * 49, y * 49, 49, 49))
+                case "@":
+                    screen.blit(dungeon_tiles["dungeon_1(4)"], (x*49 - camera_x, y * 49))          
+                    tile_rects.append(pygame.Rect(x * 49, y * 49, 49, 49))
                 
                 # VOID TILES
                 case "p":
