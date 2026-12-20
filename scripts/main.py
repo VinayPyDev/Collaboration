@@ -217,7 +217,6 @@ player_rect = current_player_img.get_rect(topleft=(player_x, player_y))
 move_right_frames = RenderPlayerMoveRight()
 move_left_frames = RenderPlayerMoveLeft()
 
-
 if current_player_img == idle_right_frames[0] or current_player_img == idle_left_frames[0]:
     player_y = player_y + 24
 
