@@ -77,6 +77,9 @@ def load_map(path):
     return [list(row) for row in data]
 game_map = load_map("map/map2")
 
+# TODO: TILED tilemap implementation
+
+
 art = {}
 
 art.update(load_sunset_bg_full())
