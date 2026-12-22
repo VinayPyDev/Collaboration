@@ -104,10 +104,10 @@ def Load_Dungeon_Tileset():
     dungeon_img1_2 = pygame.transform.scale(dungeon_img1_2, (100, 100))
     dungeon_img1_3 = pygame.image.load(resource_path("tiles/Dungeon/dungeon_tile1(3).png"))
     dungeon_img1_3.set_colorkey((255, 255, 255))
-    dungeon_img1_3 = pygame.transform.scale(dungeon_img1_2, (100, 100))
+    dungeon_img1_3 = pygame.transform.scale(dungeon_img1_3, (100, 100))
     dungeon_img1_4 = pygame.image.load(resource_path("tiles/Dungeon/dungeon_tile1(4).png"))
     dungeon_img1_4.set_colorkey((255, 255, 255))
-    dungeon_img1_4 = pygame.transform.scale(dungeon_img1_2, (100, 100))
+    dungeon_img1_4 = pygame.transform.scale(dungeon_img1_4, (100, 100))
     return {
         "dungeon_1": dungeon_img1,
         "dungeon_2": dungeon_img2,
