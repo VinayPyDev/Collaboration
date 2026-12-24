@@ -173,7 +173,7 @@ sun_seg, sun_box = load_tmj_segment(
     0, 0, 2600
 )
 
-y_off = 76
+y_off = 55
 
 art = {}
 
