@@ -14,9 +14,18 @@ def Load_Sunrise_Tileset():
     sunrise_img1 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile1.png"))
     sunrise_img1.set_colorkey((255, 255, 255))
     sunrise_img1 = pygame.transform.scale(sunrise_img1, (200, 200))
+    sunrise_img1_1 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile_1_1.png"))
+    sunrise_img1_1.set_colorkey((255, 255, 255))
+    sunrise_img1_1 = pygame.transform.scale(sunrise_img1_1, (200, 200))
+    sunrise_img1_2 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile_1_2.png"))
+    sunrise_img1_2.set_colorkey((255, 255, 255))
+    sunrise_img1_2 = pygame.transform.scale(sunrise_img1_2, (200, 200))
     sunrise_img2 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile2.png"))
     sunrise_img2.set_colorkey((255, 255, 255))
     sunrise_img2 = pygame.transform.scale(sunrise_img2, (100, 100))
+    sunrise_img2_1 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile2_1.png"))
+    sunrise_img2_1.set_colorkey((255, 255, 255))
+    sunrise_img2_1 = pygame.transform.scale(sunrise_img2_1, (200, 200))
     sunrise_img3 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile3.png"))
     sunrise_img3.set_colorkey((255, 255, 255))
     sunrise_img3 = pygame.transform.scale(sunrise_img3, (100, 100))
@@ -47,20 +56,45 @@ def Load_Sunrise_Tileset():
     sunrise_img12 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile12.png"))
     sunrise_img12.set_colorkey((255, 255, 255))
     sunrise_img12 = pygame.transform.scale(sunrise_img12, (100, 100))
-    return {
-        "sun_1": sunrise_img1,
-        "sun_2": sunrise_img2,
-        "sun_3": sunrise_img3,
-        "sun_4": sunrise_img4,
-        "sun_5": sunrise_img5,
-        "sun_6": sunrise_img6,
-        "sun_7": sunrise_img7,
-        "sun_8": sunrise_img8,
-        "sun_9": sunrise_img9,
-        "sun_10": sunrise_img10,
-        "sun_11": sunrise_img11,
-        "sun_12": sunrise_img12
-    }
+    sunrise_img13 = pygame.image.load(resource_path("tiles/Sunrise/sunrise_tile3_1.png"))
+    sunrise_img13.set_colorkey((255, 255, 255))
+    sunrise_img13 = pygame.transform.scale(sunrise_img13, (200, 200))
+    # return {
+    #     "sun_1": sunrise_img1,
+    #     "sun_2": sunrise_img2,
+    #     "sun_3": sunrise_img3,
+    #     "sun_4": sunrise_img4,
+    #     "sun_5": sunrise_img5,
+    #     "sun_6": sunrise_img6,
+    #     "sun_7": sunrise_img7,
+    #     "sun_8": sunrise_img8,
+    #     "sun_9": sunrise_img9,
+    #     "sun_10": sunrise_img10,
+    #     "sun_11": sunrise_img11,
+    #     "sun_12": sunrise_img12,
+    #     "sun_1_1": sunrise_img1_1,
+    #     "sun_1_2": sunrise_img1_2,
+    #     "sun_2_1": sunrise_img2_1,
+    #     "sun_3_1": sunrise_img13
+    # }
+    return [
+        sunrise_img1,
+        sunrise_img1_1,
+        sunrise_img1_2,
+        sunrise_img2,
+        sunrise_img2_1,
+        sunrise_img3,
+        sunrise_img4,
+        sunrise_img5,
+        sunrise_img6,
+        sunrise_img7,
+        sunrise_img8,
+        sunrise_img9,
+        sunrise_img10,
+        sunrise_img11,
+        sunrise_img12,
+        sunrise_img13
+    ]
 
 def Load_Dungeon_Tileset():
     dungeon_img1 = pygame.image.load(resource_path("tiles/Dungeon/dungeon_tile1.png"))

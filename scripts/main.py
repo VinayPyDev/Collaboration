@@ -81,9 +81,27 @@ void_tiles = Load_Void_Tileset()
 
 # TODO: TILED tilemap implementation
 
-sunrise_tiles_load = [f"sun_{i}" for i in range(1, 13)]
-dungeon_tiles_load = [f"dungeon_{i}" for i in range(1, 13)] + ["dungeon_1(2)", "dungeon_1(3)", "dungeon_1(4)"]
-void_tiles_load = [f"void_{i}" for i in range(1, 15)]
+sunrise_tiles_by_id = {
+    0: 0, 
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 4, 
+    5: 5,
+    6: 6,
+    7: 7,
+    8: 8,
+    9: 9,
+    10: 10,
+    11: 11,
+    12: 12,
+    13: 13,
+    14: 14,
+    15: 15
+}
+
+tile_id_sunrise = 15
+surf_sun = sunrise_tiles[sunrise_tiles_by_id[tile_id]]
 
 def load_tsx_collisions(tsx_rel_path):
     root = ET.parse(resource_path(tsx_rel_path)).getroot()
@@ -104,43 +122,58 @@ def load_tsx_collisions(tsx_rel_path):
         ]
     return collisions
 
-def load_tmj_segment(tmj_rel_path, tile_list, collisions, origin_x, min_x, max_x, step=100, scale=1):
+def load_tmj_segment(tmj_rel_path, tile_list, tile_id_map, collisions, origin_x, min_x, max_x):
     with open(resource_path(tmj_rel_path), "r", encoding="utf-8") as f:
         map_data = json.load(f)
     firstgid = map_data["tilesets"][0]["firstgid"]
-    segs, boxes = [], []
+
+    tile_width = map_data["tilewidth"]
+    tile_height = map_data["tileheight"]
+
+    segs = []
+    boxes = []
+
     for layer in map_data.get("layers", []):
         if layer.get("type") != "tilelayer":
             continue
-        w = layer["width"]
+        w=layer["width"]
+        off_x = layer.get("offsetx", 0)
+        off_y = layer.get("offsety", 0)
+
         for idx, gid in enumerate(layer["data"]):
-            if gid == 0:
+            if gid == 0: 
                 continue
-            local_idx = gid - firstgid
-            if not (0 <= local_idx < len(tile_list)):
+
+            gid = gid & 0x0FFFFFFF
+            tile_ID = gid - firstgid
+            if tile_ID not in tile_id_map:
                 continue
-            x = origin_x + (idx % w) * step
-            y = (idx // w) * step
-            if min_x is not None and x < min_x:
+
+            surf = tile_list[tile_id_map[tile_ID]]
+            cell_x = (origin_x + (idx%w) * tile_width + off_x)
+            cell_y = ((idx//w) * tile_height + off_y)
+
+            if min_x is not None and cell_x < min_x:
                 continue
-            if max_x is not None and x >= max_x:
+            if max_x is not None and cell_y >= max_x:
                 continue
-            surf = tile_list[local_idx]
-            segs.append((surf, x, y))
-            for rect in collisions.get(local_idx + 1, []):
-                boxes.append(pygame.Rect(x + rect.x * scale, y + rect.y * scale, rect.width * scale, rect.height * scale))
+
+            draw_x = cell_x
+            draw_y = cell_y
+            segs.append((surf, draw_x, draw_y))
+            for rect in collisions.get(tile_ID, []):
+                boxes.append(pygame.Rect(draw_x + rect.x, draw_y + rect.y, rect.width, rect.height))
     return segs, boxes
 
-sunrise_list = [sunrise_tiles[k] for k in sunrise_tiles_load]
-dungeon_list = [dungeon_tiles[k] for k in dungeon_tiles_load]
-void_list = [void_tiles[k] for k in void_tiles_load]
+sun_seg, sun_box = load_tmj_segment(
+    "tiles/Sunrise/sunrise1.tmj",
+    sunrise_tiles,
+    sunrise_tiles_by_id, 
+    load_tsx_collisions("tiles/Sunrise/sunrise12.tsx"),
+    0, 0, 2600
+)
 
-sun_seg, sun_box = load_tmj_segment("tiles/Sunrise/sunrise1.tmj", sunrise_list, load_tsx_collisions("tiles/Sunrise/sunrise12.tsx"), 0, 0, 2600)
-dungeon_seg, dungeon_box = load_tmj_segment("tiles/Dungeon/dungeon.tmj", dungeon_list, load_tsx_collisions("tiles/Dungeon/dungeon1.tsx"), 2600, 2600, 6400)
-void_seg, void_box = load_tmj_segment("tiles/Void/void.tmj", void_list, load_tsx_collisions("tiles/Void/void1.tsx"), 6400, 6400, 18100)
-
-map_tiles = sun_seg+dungeon_seg+void_seg
-tile_rects = sun_box+dungeon_box+void_box
+y_off = 76
 
 art = {}
 
@@ -651,15 +684,20 @@ while running:
     #                 tile_rects.append(pygame.Rect(x * 66, y * 65, 66, 65))
     #         x += 1
     #     y += 1
-    for surf, tx, ty in map_tiles:
-        if tx + surf.get_width() < camera_x or tx > camera_x + WIDTH:
-            continue
-        screen.blit(surf, (tx - camera_x, ty))
+    # for surf, tx, ty in map_tiles:
+    #     if tx + surf.get_width() < camera_x or tx > camera_x + WIDTH:
+    #         continue
+    #     screen.blit(surf, (tx - camera_x, ty))
 
-    print("SEG COUNTS:", len(sun_seg), len(dungeon_seg), len(void_seg), "TOTAL:", len(map_tiles))
-    if map_tiles:
-        surf, tx, ty = map_tiles[0]
-        print("FIRST:", tx, ty, surf.get_size(), "colorkey:", surf.get_colorkey())
+    map_tiles = sun_seg
+
+    for surf, tx, ty in map_tiles:
+        draw_x = int(tx) - camera_x
+        draw_y = ty - y_off
+
+        screen.blit(surf, (draw_x, draw_y))
+        
+    # print("SEG COUNTS:", len(sun_seg), len(dungeon_seg), len(void_seg), "TOTAL:", len(map_tiles))
 
     if player_facing == "right":
         current_player_img = idle_right_frames[current_frame]
@@ -838,6 +876,7 @@ while running:
 
     process = psutil.Process(os.getpid())
     print(f"RAM usage: {process.memory_info().rss / (1024 * 1024):.2f} MB")
+
     pygame.display.update()
 
 pygame.quit()
