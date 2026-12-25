@@ -82,26 +82,66 @@ void_tiles = Load_Void_Tileset()
 # TODO: TILED tilemap implementation
 
 sunrise_tiles_by_id = {
-    0: 0, 
-    1: 1,
-    2: 2,
-    3: 3,
-    4: 4, 
-    5: 5,
-    6: 6,
-    7: 7,
-    8: 8,
-    9: 9,
-    10: 10,
-    11: 11,
-    12: 12,
-    13: 13,
-    14: 14,
-    15: 15
+    0:0, 
+    1:1,
+    2:2,
+    3:3,
+    4:4, 
+    5:5,
+    6:6,
+    7:7,
+    8:8,
+    9:9,
+    10:10,
+    11:11,
+    12:12,
+    13:13,
+    14:14,
+    15:15
 }
-
 tile_id_sunrise = 15
 surf_sun = sunrise_tiles[sunrise_tiles_by_id[tile_id]]
+
+dungeon_tiles_by_id = {
+    0:0,
+    1:1,
+    2:2,
+    3:3,
+    4:4,
+    5:5,
+    6:6,
+    7:7,
+    8:8,
+    9:9,
+    10:10,
+    11:11,
+    12:12,
+    13:13,
+    14:14,
+    15:15
+}
+tile_id_dungeon = 15
+surf_dungeon = dungeon_tiles[dungeon_tiles_by_id[tile_id]]
+
+void_tiles_by_id = {
+    0:0,
+    1:1,
+    2:2,
+    3:3,
+    4:4,
+    5:5,
+    6:6,
+    7:7,
+    8:8,
+    9:9,
+    10:10,
+    11:11,
+    12:12,
+    13:13,
+    14:14
+}
+tile_id_void = 14
+surf_void = void_tiles[void_tiles_by_id[tile_id]]
 
 def load_tsx_collisions(tsx_rel_path):
     root = ET.parse(resource_path(tsx_rel_path)).getroot()
@@ -172,6 +212,19 @@ sun_seg, sun_box = load_tmj_segment(
     load_tsx_collisions("tiles/Sunrise/sunrise12.tsx"),
     0, 0, 2600
 )
+
+dungeon_seg, dungeon_box = load_tmj_segment(
+    "tiles/Dungeon/dungeon.tmj",
+    dungeon_tiles,
+    dungeon_tiles_by_id,
+    load_tsx_collisions("tiles/Dungeon/dungeon1.tsx"),
+    0, 2600, 6400
+)
+
+map_w = layer["width"]
+map_h = layer["height"]
+
+map_surf = pygame.Surface((map_w*16, map_h*16), pygame.SRCALPHA)
 
 y_off = 55
 
@@ -695,8 +748,10 @@ while running:
         draw_x = int(tx) - camera_x
         draw_y = ty - y_off
 
-        screen.blit(surf, (draw_x, draw_y))
-        
+        map_surf.blit(surf, (draw_x, draw_y))
+
+    surf_sun2 = map_surf.subsurface((0, 0, 2600, 560)).copy()
+
     # print("SEG COUNTS:", len(sun_seg), len(dungeon_seg), len(void_seg), "TOTAL:", len(map_tiles))
 
     if player_facing == "right":

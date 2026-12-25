@@ -124,23 +124,23 @@ def Load_Dungeon_Tileset():
     dungeon_img1_4 = pygame.image.load(resource_path("tiles/Dungeon/dungeon_tile1(4).png"))
     dungeon_img1_4.set_colorkey((255, 255, 255))
     dungeon_img1_4 = pygame.transform.scale(dungeon_img1_4, (100, 100))
-    return {
-        "dungeon_1": dungeon_img1,
-        "dungeon_2": dungeon_img2,
-        "dungeon_3": dungeon_img3,
-        "dungeon_4": dungeon_img4,
-        "dungeon_5": dungeon_img5,
-        "dungeon_6": dungeon_img6,
-        "dungeon_7": dungeon_img7,
-        "dungeon_8": dungeon_img8,
-        "dungeon_9": dungeon_img9,
-        "dungeon_10": dungeon_img10,
-        "dungeon_11": dungeon_img11,
-        "dungeon_12": dungeon_img12,
-        "dungeon_1(2)": dungeon_img1_2,
-        "dungeon_1(3)": dungeon_img1_3,
-        "dungeon_1(4)": dungeon_img1_4
-    }
+    return [
+        dungeon_img1,
+        dungeon_img2,
+        dungeon_img3,
+        dungeon_img4,
+        dungeon_img5,
+        dungeon_img6,
+        dungeon_img7,
+        dungeon_img8,
+        dungeon_img9,
+        dungeon_img10,
+        dungeon_img11,
+        dungeon_img12,
+        dungeon_img1_2,
+        dungeon_img1_3,
+        dungeon_img1_4
+    ]
 
 def Load_Void_Tileset():
     void_img1 = pygame.image.load(resource_path("tiles/Void/void_tile1.png"))
@@ -185,19 +185,19 @@ def Load_Void_Tileset():
     void_img14 = pygame.image.load(resource_path("tiles/Void/void_tile14.png")) 
     void_img14.set_colorkey((255, 255, 255))
     void_img14 = pygame.transform.scale(void_img14, (100, 100))
-    return {
-        "void_1": void_img1,
-        "void_2": void_img2,
-        "void_3": void_img3,
-        "void_4": void_img4,
-        "void_5": void_img5,
-        "void_6": void_img6,
-        "void_7": void_img7,
-        "void_8": void_img8,
-        "void_9": void_img9,
-        "void_10": void_img10,
-        "void_11": void_img11,
-        "void_12": void_img12,
-        "void_13": void_img13,
-        "void_14": void_img14
-    }
+    return [
+        void_img1,
+        void_img2,
+        void_img3,
+        void_img4,
+        void_img5,
+        void_img6,
+        void_img7,
+        void_img8,
+        void_img9,
+        void_img10,
+        void_img11,
+        void_img12,
+        void_img13,
+        void_img14
+    ]
