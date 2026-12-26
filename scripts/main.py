@@ -748,9 +748,7 @@ while running:
         draw_x = int(tx) - camera_x
         draw_y = ty - y_off
 
-        map_surf.blit(surf, (draw_x, draw_y))
-
-    surf_sun2 = map_surf.subsurface((0, 0, 2600, 560)).copy()
+        screen.blit(surf, (draw_x, draw_y))
 
     # print("SEG COUNTS:", len(sun_seg), len(dungeon_seg), len(void_seg), "TOTAL:", len(map_tiles))
 
