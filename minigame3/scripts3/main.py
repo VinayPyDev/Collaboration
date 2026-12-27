@@ -4,12 +4,18 @@ import os
 import json
 import xml.etree.ElementTree as ET
 
-from minigame3.scripts3.art import EntityFrames, AnimationClass
+from minigame3.scripts3.art import AnimationClass
+from minigame3.scripts3.art import EntityFrames
+from minigame3.scripts3.art import PlayerIdleTop, PlayerIdleBottom, PlayerMoveTop, PlayerMoveBottom
 
 pygame.init()
 
 art = {}
 art.update(EntityFrames())
+art.update(PlayerMoveTop())
+art.update(PlayerMoveBottom())
+art.update(PlayerIdleTop())
+art.update(PlayerIdleBottom())
 
 def resource_path(relative_path):
     try:
@@ -109,11 +115,21 @@ def game3():
 
     jumpscare_img = pygame.transform.scale(pygame.image.load(resource_path("TestData/jumpscaer.png")).convert_alpha(), (1280, 720))
 
-    player_sprite = pygame.transform.scale(pygame.image.load(resource_path("TestData/testcase.png")).convert_alpha(), (100, 100))
+    # player_sprite = pygame.transform.scale(pygame.image.load(resource_path("TestData/testcase.png")).convert_alpha(), (100, 100))
     player_x = 640
     player_y = 3000
     player_rect = pygame.Rect(player_x, player_y, 100, 100)
     player_speed = 0
+    player_state = "idle_bottom"
+    player_anims = {
+        "idle_bottom": AnimationClass(PlayerIdleBottom(), frame_dur=1.0),
+        "idle_top": AnimationClass(PlayerIdleTop(), frame_dur=1.0),
+
+        "move_bottom": AnimationClass(PlayerMoveBottom(), frame_dur=1.0),
+        "move_top": AnimationClass(PlayerMoveTop(), frame_dur=1.0)
+    }
+    player_anim = player_anims[player_state]
+
 
     entity_anim = AnimationClass(EntityFrames(), frame_dur=1.0)
     entity_rect = pygame.Rect(640, 4000, 100, 100)
@@ -147,13 +163,28 @@ def game3():
         camera_y = player_rect.centery - HEIGHT // 2
 
         keys = pygame.key.get_pressed()
-        if keys[pygame.K_w] and if_entity_near:
-            player_rect.y -= player_speed * dt      
-        if keys[pygame.K_s] and if_entity_near:
-            player_rect.y += player_speed * dt
+        moving = False
+        if if_entity_near:
+            if keys[pygame.K_w]:
+                player_state = "move_top"
+                player_rect.y -= player_speed * dt
+                moving = True
+            elif keys[pygame.K_s]:
+                player_state = "move_bottom"
+                player_rect.y += player_speed * dt
+                moving = True
+
+        if not moving:
+            if player_state == "move_top":
+                player_state = "idle_top"
+            elif player_state == "move_bottom":
+                player_state = "idle_bottom"
 
         if player_rect.y >= 3073 and if_entity_near:
             player_rect.y = 3073
+
+        player_anim = player_anims[player_state]
+        player_anim.update(dt)
 
         x_offset = 1056
         for tile in map_tiles:
@@ -162,7 +193,7 @@ def game3():
                 image, (tile["x"] - x_offset, tile["y"] - camera_y)   
             )
 
-        screen.blit(player_sprite, (player_rect.x, player_rect.y - camera_y))
+        screen.blit(player_anim.GetCurrentFrame(), (player_rect.x, player_rect.y - camera_y))
         # pygame.draw.rect(screen, "black", (entity_rect.x, entity_rect.y - camera_y, entity_rect.width, entity_rect.height))
 
         screen.blit(entity_anim.GetCurrentFrame(), (entity_rect.x, entity_rect.y - camera_y))

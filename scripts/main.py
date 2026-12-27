@@ -397,6 +397,8 @@ surface1_rect = pygame.Rect(0, 612, 6396, 220)
 surface1_alpha = 255
 surface1_fade_started = False
 
+reached_end = False
+
 main_menu()
 running = True
 while running:
@@ -863,9 +865,15 @@ while running:
         screen.blit(pick_txt, (player_x - camera_x, player_y - 100))
 
     if player_x >= 18100:
+        reached_end = True
+
+    if reached_end:
         screen.fill((0, 0, 0))
-        Awareness_text()        
+        Awareness_text()
+
         move_left, move_right = False, False
+        player_x = 18100
+        player_speed = 0
 
     if paused:
         left_click = pygame.mouse.get_pressed()[0]

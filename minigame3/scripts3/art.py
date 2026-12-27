@@ -32,6 +32,28 @@ def EntityFrames():
         "Entity3": pygame.transform.scale(pygame.image.load(resource_path("data/dark_entity_3(1).png")).convert_alpha(), (100, 100))
     }
 
+def PlayerIdleTop():
+    return {
+        "IdleTop1": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_idle_3.png")).convert_alpha(), (100, 100)),
+        "IdleTop2": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_idle_4.png")).convert_alpha(), (100, 100))
+    }
+def PlayerIdleBottom():
+    return {
+        "IdleBottom1": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_idle_1.png")).convert_alpha(), (100, 100)),
+        "IdleBottom2": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_idle_2.png")).convert_alpha(), (100, 100))
+    }
+
+def PlayerMoveTop():
+    return {
+        "MoveTop1": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_walk_3.png")).convert_alpha(), (100, 100)),
+        "MoveTop2": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_walk_4.png")).convert_alpha(), (100, 100))
+    }
+def PlayerMoveBottom():
+    return {
+        "MoveBottom1": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_walk_1.png")).convert_alpha(), (100, 100)),
+        "MoveBottom2": pygame.transform.scale(pygame.image.load(resource_path("data/3_player_walk_2.png")).convert_alpha(), (100, 100))
+    }
+
 class AnimationClass():
     def __init__(self, image_dict, frame_dur=1.0):
         self.frames = list(image_dict.values())
