@@ -1,14 +1,14 @@
 import json, re
 
 src = "sunrise2.tmj"
-dst = "sunrise1_400.tmj"
+dst = "sunrise1_400_2.tmj"
 
 with open(src, "r", encoding="utf-8") as f:
     tmj = json.load(f)
 
 layer = tmj["layers"][0]
 old_w = layer["width"]
-new_w = 400
+new_w = 500
 data = layer["data"]
 
 rows = [data[i:i + old_w] for i in range(0, len(data), old_w)]
