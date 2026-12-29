@@ -195,7 +195,7 @@ def load_tmj_segment(tmj_rel_path, tile_list, tile_id_map, collisions, origin_x,
 
             if min_x is not None and cell_x < min_x:
                 continue
-            if max_x is not None and cell_y >= max_x:
+            if max_x is not None and cell_x >= max_x:
                 continue
 
             draw_x = cell_x
@@ -206,7 +206,7 @@ def load_tmj_segment(tmj_rel_path, tile_list, tile_id_map, collisions, origin_x,
     return segs, boxes
 
 sun_seg, sun_box = load_tmj_segment(
-    "tiles/Sunrise/sunrise1.tmj",
+    "tiles/Sunrise/sunrise1_400.tmj",
     sunrise_tiles,
     sunrise_tiles_by_id, 
     load_tsx_collisions("tiles/Sunrise/sunrise12.tsx"),
@@ -747,7 +747,7 @@ while running:
     map_tiles = sun_seg
 
     for surf, tx, ty in map_tiles:
-        draw_x = int(tx) - camera_x
+        draw_x = int(tx - camera_x)
         draw_y = ty - y_off
 
         screen.blit(surf, (draw_x, draw_y))
