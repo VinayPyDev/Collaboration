@@ -206,11 +206,11 @@ def load_tmj_segment(tmj_rel_path, tile_list, tile_id_map, collisions, origin_x,
     return segs, boxes
 
 sun_seg, sun_box = load_tmj_segment(
-    "tiles/Sunrise/sunrise1_400_2.tmj",
+    "tiles/Sunrise/sunrise1_500_2.tmj",
     sunrise_tiles,
     sunrise_tiles_by_id, 
     load_tsx_collisions("tiles/Sunrise/sunrise12.tsx"),
-    0, 0, 6400
+    0, 0, 7000
 )
 
 dungeon_seg, dungeon_box = load_tmj_segment(
@@ -220,6 +220,14 @@ dungeon_seg, dungeon_box = load_tmj_segment(
     load_tsx_collisions("tiles/Dungeon/dungeon1.tsx"),
     0, 6400, 11578
 )
+
+# void_seg, void_box = load_tmj_segment(
+#     "tiles/Void/void.tmj",
+#     void_tiles,
+#     void_tiles_by_id,
+#     load_tsx_collisions("tiles/Void/void.tsx"),
+#     0, 11578, 18600
+# )
 
 map_w = layer["width"]
 map_h = layer["height"]
@@ -459,7 +467,7 @@ while running:
             move_right = True
             player_facing = "right"
 
-    # print(round(player_x))
+    print(round(player_x))
 
     if key_pressed_s:
         pass
@@ -604,6 +612,7 @@ while running:
         Start_text()   
 
     map_tiles = sun_seg
+    map_tiles2 = dungeon_seg
 
     for surf, tx, ty in map_tiles:
         draw_x = int(tx - camera_x)
