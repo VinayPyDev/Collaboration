@@ -49,6 +49,9 @@ from minigame3.scripts3.main import *
     
 from minigame2.scripts2.main import has_no_options
 
+# grass 
+from scripts.grass import GrassManager
+
 def resource_path(relative_path):
     try:
         base_path = sys._MEIPASS
@@ -101,6 +104,12 @@ sunrise_tiles_by_id = {
 }
 tile_id_sunrise = 15
 surf_sun = sunrise_tiles[sunrise_tiles_by_id[tile_id]]
+
+# grass initialization
+gm = GrassManager(resource_path("grass"), tile_size=32, place_range=[1,1])
+
+for x in range(6390):
+    gm.place_tile(location=(x, 389), density=1, grass_options=[0,1,2,3])
 
 dungeon_tiles_by_id = {
     0:0,
@@ -697,6 +706,9 @@ while running:
             surface1_alpha = max(0, surface1_alpha + 8)
             if surface1_alpha >= 255:
                 surface1_alpha = 255
+
+    gm.apply_force((player_x, player_y), radius=30, dropoff=20)
+    gm.update_render(screen, dt, offset=(camera_x, 0))    
 
     if fade.active and transition_text_surface is not None:
         txt_alpha = fade.val
